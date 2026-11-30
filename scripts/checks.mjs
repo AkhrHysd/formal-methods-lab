@@ -84,20 +84,36 @@ function validateCheck(check, root, sample = false) {
   }
 }
 
-export function loadChecks(root) {
-  const registry = JSON.parse(readFileSync(path.join(root, 'checks.json'), 'utf8'));
-  assert.equal(registry.version, 1, 'Unsupported checks.json version');
-  assert(Array.isArray(registry.exercises), 'exercises must be an array');
-  const progress = parseProgress(readFileSync(path.join(root, 'progress.md'), 'utf8'));
-  validateCheck(registry.samples, root, true);
-  const ids = new Set();
-  for (const check of registry.exercises) {
-    assert(lessonId.test(check.id) && !ids.has(check.id), `Invalid/duplicate exercise: ${check.id}`);
-    ids.add(check.id);
-    assert(progress.has(check.id), `Missing progress row: ${check.id}`);
-    validateCheck(check, root);
+export function withMetadataContext(source, file, check) {
+  try {
+    return check();
+  } catch (error) {
+    throw new Error(`${source} ${file}: ${error.message}`, { cause: error });
   }
-  for (const id of progress.keys()) assert(ids.has(id), `Missing checks registration: ${id}`);
+}
+
+export function loadChecks(root) {
+  const registry = withMetadataContext('HEAD', 'checks.json', () => {
+    const data = JSON.parse(readFileSync(path.join(root, 'checks.json'), 'utf8'));
+    assert.equal(data.version, 1, 'Unsupported checks.json version');
+    assert(Array.isArray(data.exercises), 'exercises must be an array');
+    return data;
+  });
+  const progress = withMetadataContext('HEAD', 'progress.md', () =>
+    parseProgress(readFileSync(path.join(root, 'progress.md'), 'utf8')));
+  const ids = new Set();
+  withMetadataContext('HEAD', 'checks.json', () => {
+    validateCheck(registry.samples, root, true);
+    for (const check of registry.exercises) {
+      assert(lessonId.test(check.id) && !ids.has(check.id), `Invalid/duplicate exercise: ${check.id}`);
+      ids.add(check.id);
+      validateCheck(check, root);
+    }
+    for (const id of progress.keys()) assert(ids.has(id), `Missing checks registration: ${id}`);
+  });
+  withMetadataContext('HEAD', 'progress.md', () => {
+    for (const id of ids) assert(progress.has(id), `Missing progress row: ${id}`);
+  });
   return { registry, progress };
 }
 

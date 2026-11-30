@@ -44,6 +44,21 @@
         "modules": ["Exercises.L002Negation"],
         "declarations": ["Exercises.L002Negation.threeNotFour", "Exercises.L002Negation.sevenNotZero"]
       }
+    },
+    {
+      "id": "003-conjunction",
+      "typescript": {
+        "files": ["exercises/003-conjunction/conjunction.ts", "exercises/003-conjunction/conjunction.test.ts"],
+        "tests": ["exercises/003-conjunction/conjunction.test.ts"]
+      },
+      "lean": {
+        "modules": ["Exercises.L003Conjunction"],
+        "declarations": [
+          "Exercises.L003Conjunction.twoFacts",
+          "Exercises.L003Conjunction.combine",
+          "Exercises.L003Conjunction.extractRight"
+        ]
+      }
     }
   ]
 }

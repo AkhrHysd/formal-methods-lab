@@ -4,7 +4,7 @@ import { createHash } from 'node:crypto';
 import { mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { checkTlc, checkVitest, guardCompleted, loadChecks, parseProgress } from './checks.mjs';
+import { checkTlc, checkVitest, guardCompleted, loadChecks, parseProgress, withMetadataContext } from './checks.mjs';
 
 const defaultRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -27,14 +27,24 @@ function mustRun(command, args, options) {
 export function verify(root = defaultRoot, mode = 'all', lesson) {
   assert(['all', 'typescript', 'typecheck', 'lean', 'tla', 'metadata'].includes(mode), 'Unknown verification mode');
   const { registry, progress } = loadChecks(root);
-  const pins = JSON.parse(readFileSync(path.join(root, 'toolchains.json'), 'utf8'));
-  assert.equal(process.versions.node, pins.versions.node, 'Run source scripts/env.sh to select pinned Node');
-  assert.equal(readFileSync(path.join(root, 'lean/lean-toolchain'), 'utf8').trim(), pins.lean, 'Lean version pins disagree');
+  const pins = withMetadataContext('HEAD', 'toolchains.json', () => {
+    const data = JSON.parse(readFileSync(path.join(root, 'toolchains.json'), 'utf8'));
+    assert.equal(process.versions.node, data.versions.node, 'Run source scripts/env.sh to select pinned Node');
+    return data;
+  });
+  withMetadataContext('HEAD', 'lean/lean-toolchain', () => {
+    assert.equal(readFileSync(path.join(root, 'lean/lean-toolchain'), 'utf8').trim(), pins.lean, 'Lean version pins disagree');
+  });
   const base = process.env.VERIFY_BASE;
   if (base && !/^0+$/.test(base)) {
     assert(/^[a-f0-9]{40}$/.test(base), 'VERIFY_BASE must be a full Git commit SHA');
-    const readAtBase = file => mustRun('git', ['show', `${base}:${file}`], { cwd: root }).stdout;
-    guardCompleted(JSON.parse(readAtBase('checks.json')), parseProgress(readAtBase('progress.md')), registry, progress);
+    const source = `VERIFY_BASE (${base})`;
+    const readAtBase = (file, parse) => withMetadataContext(source, file, () =>
+      parse(mustRun('git', ['show', `${base}:${file}`], { cwd: root }).stdout));
+    const before = readAtBase('checks.json', JSON.parse);
+    const beforeProgress = readAtBase('progress.md', parseProgress);
+    withMetadataContext(`HEAD vs ${source}`, 'checks.json / progress.md', () =>
+      guardCompleted(before, beforeProgress, registry, progress));
     console.log('Previously completed requirements preserved.');
   }
   let selected = registry.exercises.filter(e => progress.get(e.id).status === 'completed');

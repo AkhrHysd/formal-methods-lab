@@ -130,7 +130,27 @@ Actions 自体を commit SHA に固定し、読み取り専用権限で checkout
 pull request は base SHA、push は before SHA の `checks.json` / `progress.md` と比較し、
 完了済み演習の降格・登録削除・必須検証の削除を拒否する。初回 push と手動起動は比較元がないため
 現在の completed のみを必須検証する。比較元が指定されているのに読めない場合は失敗する。
-ローカルでも `VERIFY_BASE=<完全な40桁コミットSHA> node scripts/verify.mjs` で同じ比較が可能。
+
+### push 前にメタデータを確認する
+
+リポジトリのルートで固定ツールチェーンを選択し、push に含める内容でメタデータ検証を実行する。
+ツールが未導入の場合は、先に `python3 scripts/setup.py` を実行する。
+
+```sh
+source scripts/env.sh
+node scripts/verify.mjs metadata
+```
+
+CI と同じ比較も行う場合は、通常の push では push 直前に送信先ブランチを fetch し、
+その時点のリモート先端の SHA を使う。PR では検証対象の PR の base SHA を使い、
+そのコミットがローカルにない場合は取得しておく。`base_sha` にその完全な40桁の SHA を設定して実行する。
+
+```sh
+VERIFY_BASE="$base_sha" node scripts/verify.mjs metadata
+```
+
+診断の `HEAD` は現在の検証対象を示す。ローカルでは作業ツリーを読むため、CI を再現するには
+push するコミットの内容と作業ツリーを揃える。`VERIFY_BASE` の診断には比較元の SHA が表示される。
 
 検証ログは `.cache/` に毎回別名で保存し、CI の証跡を7日間 artifact として保存する。
 講師と学習者が使う GitHub の権限に応じ、Verify を必須チェックにして main への直接変更を制限することを推奨。
