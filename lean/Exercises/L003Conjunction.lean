@@ -17,5 +17,7 @@ theorem combine (P Q : Prop) (hp : P) (hq : Q) : P ∧ Q := by
 theorem extractRight (P Q : Prop) (h : P ∧ Q) : Q := by
   exact And.right h
 
+theorem extractRightA (P Q : Prop) (h : P ∧ Q) : Q :=
+  And.right h
 
 end Exercises.L003Conjunction
