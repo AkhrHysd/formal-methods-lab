@@ -35,3 +35,20 @@ node scripts/verify.mjs all --lesson 003-conjunction
 - 18歳 完了	P \and Q は 真
 - 18歳 未完了 P \and Q は 偽
 - 17歳 未完了 P \and Q は 偽
+
+## 演習C：Leanの型と評価結果
+
+### 型の確認
+
+- `#check (true && false)` の結果： Expected type Bool , true && false : Bool
+- `#check ((2 = 2) ∧ (7 = 7))` の結果： Expected type Nat, 2 = 2 ∧ 7 = 7 : Prop
+
+### 評価結果
+
+- `#eval (true && false)` の結果： false
+- `#eval (decide ((2 = 2) ∧ (7 = 7)))` の結果： true
+
+### 考察
+
+- `decide` の役割： 命題を検証する 
+- `Bool` と `Prop` の違い： 実行結果と命題の違い
