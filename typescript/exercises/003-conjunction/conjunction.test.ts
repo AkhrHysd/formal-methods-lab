@@ -9,6 +9,6 @@ test.each([
   expect(canAccessAdmin(isAuthenticated, hasAdminPermission)).toBe(false);
 });
 
-test('admin access with authentication true and permission true'), () => {
+test('admin access with authentication true and permission true', () => {
   expect(canAccessAdmin(true, true)).toBe(true);
-};
+});
