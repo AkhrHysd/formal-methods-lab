@@ -59,6 +59,21 @@
           "Exercises.L003Conjunction.extractRight"
         ]
       }
+    },
+    {
+      "id": "004-disjunction",
+      "typescript": {
+        "files": ["exercises/004-disjunction/disjunction.ts", "exercises/004-disjunction/disjunction.test.ts"],
+        "tests": ["exercises/004-disjunction/disjunction.test.ts"]
+      },
+      "lean": {
+        "modules": ["Exercises.L004Disjunction"],
+        "declarations": [
+          "Exercises.L004Disjunction.fromLeft",
+          "Exercises.L004Disjunction.fromRight",
+          "Exercises.L004Disjunction.collapse"
+        ]
+      }
     }
   ]
 }
