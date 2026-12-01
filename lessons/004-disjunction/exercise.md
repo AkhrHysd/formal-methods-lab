@@ -46,13 +46,15 @@ typescript (javascript) では || の右辺左辺はオペランドの値を返�
 
 | コマンド | 表示結果（回答欄） |
 | --- | --- |
-| 1行目の `#check` | |
-| 2行目の `#check` | |
-| 3行目の `#eval` | |
-| 4行目の `#eval` | |
+| 1行目の `#check` | |　false || true : Bool
+| 2行目の `#check` | |　3 = 4 ∨ 8 = 8 : Prop
+| 3行目の `#eval` | |　 true
+| 4行目の `#eval` | |   true
 
 - `Bool` と `Prop` の違いの回答欄 ____________________
+Boolは演算結果、Propは命題
 - `decide` の役割の回答欄 ____________________
+`decide` は証明の演算結果
 
 ## 演習D（6分） Leanで論理和を証明する
 
@@ -61,6 +63,17 @@ typescript (javascript) では || の右辺左辺はオペランドの値を返�
 `collapse` のヒント。まず `cases h` を試し、各枝の仮定とゴールをInfoViewで確認する。
 
 各枝で確認した仮定とゴールの記録欄 ____________________
+unsolved goals
+case inl
+P : Prop
+h✝ : P
+⊢ P
+
+
+case inr
+P : Prop
+h✝ : P
+⊢ P
 
 ## 実行手順と達成条件
 
