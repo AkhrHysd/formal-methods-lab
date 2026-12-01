@@ -9,9 +9,9 @@
 | 授業番号 | 学習日 | 学習テーマ | 演習の状態 | 理解度テストの結果 | 復習が必要な概念 | 学習者自身の考察 | 完了承認者・根拠 |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | 001-proposition | - | 命題（Proposition）と真理値 | in-progress | 合格（チャット） | - | - | - |
-| 002-negation | - | 否定（Negation） | in-progress | 未評価 | - | - | - |
-| 003-conjunction | - | 論理積（Conjunction） | pending | 未評価 | - | - | - |
-| 004-disjunction | - | 論理和（Disjunction） | pending | 未評価 | - | - | - |
+| 002-negation | - | 否定（Negation） | completed | 未評価 | - | - | - |
+| 003-conjunction | - | 論理積（Conjunction） | completed | 未評価 | - | - | - |
+| 004-disjunction | - | 論理和（Disjunction） | completed | 未評価 | - | - | - |
 
 状態は `pending`（未着手）、`in-progress`（学習中）、`completed`（検証完了）。
 完了時には日付（YYYY-MM-DD）、理解度テストの評価、承認者と根拠を記録する。
