@@ -1,5 +1,5 @@
 import { test, expect } from 'vitest';
-import { canViewDocument } from './disjunction';
+import { canViewDocument } from './disjunction.js';
 
 test.each([
   [false, true],
