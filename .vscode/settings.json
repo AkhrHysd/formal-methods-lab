@@ -1,3 +1,11 @@
 {
-  "files.watcherExclude": { "**/.tools/**": true, "**/.cache/**": true, "**/.lake/**": true }
+  "files.watcherExclude": { "**/.tools/**": true, "**/.cache/**": true, "**/.lake/**": true },
+  "editor.inlineSuggest.enabled": false,
+  "editor.quickSuggestions": false,
+  "editor.suggestOnTriggerCharacters": false,
+  "editor.parameterHints.enabled": false,
+  "editor.wordBasedSuggestions": "off",
+  "editor.tabCompletion": "off",
+  "editor.acceptSuggestionOnEnter": "off",
+  "editor.suggest.preview": false
 }
