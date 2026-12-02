@@ -74,6 +74,21 @@
           "Exercises.L004Disjunction.collapse"
         ]
       }
+    },
+    {
+      "id": "005-implication",
+      "typescript": {
+        "files": ["exercises/005-implication/implication.ts", "exercises/005-implication/implication.test.ts"],
+        "tests": ["exercises/005-implication/implication.test.ts"]
+      },
+      "lean": {
+        "modules": ["Exercises.L005Implication"],
+        "declarations": [
+          "Exercises.L005Implication.identity",
+          "Exercises.L005Implication.applyImplication",
+          "Exercises.L005Implication.compose"
+        ]
+      }
     }
   ]
 }
