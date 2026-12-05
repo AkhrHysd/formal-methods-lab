@@ -89,6 +89,21 @@
           "Exercises.L005Implication.compose"
         ]
       }
+    },
+    {
+      "id": "006-equivalence",
+      "typescript": {
+        "files": ["exercises/006-equivalence/equivalence.ts", "exercises/006-equivalence/equivalence.test.ts"],
+        "tests": ["exercises/006-equivalence/equivalence.test.ts"]
+      },
+      "lean": {
+        "modules": ["Exercises.L006Equivalence"],
+        "declarations": [
+          "Exercises.L006Equivalence.buildEquivalence",
+          "Exercises.L006Equivalence.forward",
+          "Exercises.L006Equivalence.symmetry"
+        ]
+      }
     }
   ]
 }

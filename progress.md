@@ -13,6 +13,7 @@
 | 003-conjunction | 2026-12-01 | 論理積（Conjunction） | completed | 全5問合格（補習あり） | 命題・真理値・証明項の区別、項モードとタクティクモード | - | ChatGPTによる理解度評価・コードレビュー、個別機械検証成功。 |
 | 004-disjunction | 2026-12-02 | 論理和（Disjunction） | completed | 全5問合格（補習あり） | Bool・Prop・証明項の区別、関数とタクティクとしてのdecide、導入規則と除去規則、反例の構成 | - | ChatGPTによる理解度評価・コードレビュー、個別機械検証成功。 |
 | 005-implication | 2026-12-02 | 含意（Implication） | completed | 全5問合格（初回正解2問、補習後合格3問） | 仮定の導入と無条件の証明の区別、関数型と関数適用後の型の区別、命題と証明項の区別 | - | ChatGPTによる理解度評価・コードレビュー、個別機械検証成功（TypeScript全19テスト成功、Lean証明監査合格）。 |
+| 006-equivalence | - | 同値（Logical Equivalence / Biconditional） | pending | 未評価 | - | - | - |
 
 状態は `pending`（未着手）、`in-progress`（学習中）、`completed`（検証完了）。
 完了時には日付（YYYY-MM-DD）、理解度テストの評価、承認者と根拠を記録する。
