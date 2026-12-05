@@ -1,8 +1,8 @@
+import { implies } from '../005-implication/implication.js';
+
 export function equivalent(p: boolean, q: boolean): boolean {
-  const imp = (x:boolean, y:boolean) => {
-    return y
-  }
-  return imp(p,q) === imp(q,p)
+  
+  return implies(p,q) && implies(q,p)
 }
 
 export function canAccessV1(a: boolean, b: boolean, c: boolean): boolean {
