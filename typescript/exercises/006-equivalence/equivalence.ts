@@ -1,5 +1,8 @@
 export function equivalent(p: boolean, q: boolean): boolean {
-  return (p && q) || (!p && !q)
+  const imp = (x:boolean, y:boolean) => {
+    return y
+  }
+  return imp(p,q) === imp(q,p)
 }
 
 export function canAccessV1(a: boolean, b: boolean, c: boolean): boolean {
