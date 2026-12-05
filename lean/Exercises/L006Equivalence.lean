@@ -13,6 +13,7 @@ theorem forward (P Q : Prop)
   Iff.mp h hp
 
 theorem symmetry (P Q : Prop)
-    (h : P ↔ Q) : Q ↔ P :=
+    (h : P ↔ Q) : Q ↔ P :=by
+    exact Iff.intro (Iff.mpr h) (Iff.mp h)
 
 end Exercises.L006Equivalence
