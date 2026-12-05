@@ -1,15 +1,27 @@
-import { test } from 'vitest';
+import { test, expect } from 'vitest';
 import { canAccessV1, canAccessV2, equivalent } from './equivalence.js';
 
-// TODO: 各行に演習Aの期待値を追加する。
 test.each([
   [false, false],
-  [false, true],
-  [true, false],
   [true, true],
 ])('equivalent(%s, %s)', (p: boolean, q: boolean) => {
-  // TODO: equivalent の戻り値を期待値と比較する。
-  throw new Error('Add the equivalence assertion');
+  expect(equivalent(p,q)).toBe(true)
+});
+
+test.each([
+  [false, true],
+  [true, false],
+])('not equivalent(%s, %s)', (p: boolean, q: boolean) => {
+  expect(equivalent(p,q)).toBe(false)
+});
+
+test.each([
+  [true, false, true],
+  [true, true, false],
+  [true, true, true],
+])('compare access conditions for (%s, %s, %s)', (a: boolean, b: boolean, c: boolean) => {
+  expect(canAccessV1(a,b,c)).toBe(true)
+  expect(canAccessV2(a,b,c)).toBe(true)
 });
 
 test.each([
@@ -18,10 +30,7 @@ test.each([
   [false, true, false],
   [false, true, true],
   [true, false, false],
-  [true, false, true],
-  [true, true, false],
-  [true, true, true],
-])('compare access conditions for (%s, %s, %s)', (a: boolean, b: boolean, c: boolean) => {
-  // TODO: canAccessV1 の戻り値を期待値にして canAccessV2 と比較する。
-  throw new Error('Add the access comparison assertion');
+])('not compare access conditions for (%s, %s, %s)', (a: boolean, b: boolean, c: boolean) => {
+  expect(canAccessV1(a,b,c)).toBe(false)
+  expect(canAccessV2(a,b,c)).toBe(false)
 });

@@ -8,10 +8,12 @@
 
 | P | Q | P → Q | Q → P | P ↔ Q |
 | --- | --- | --- | --- | --- |
-| `false` | `false` | | | |
-| `false` | `true` | | | |
-| `true` | `false` | | | |
-| `true` | `true` | | | |
+| `false` | `false` | true | true | true |
+| `false` | `true` | true | false | false |
+| `true` | `false` | false | true | false |
+| `true` | `true` | true | true | true |
+
+PでなければQではない　ので真理値は真となる
 
 ## 演習B（5分） TypeScript
 
@@ -25,9 +27,10 @@
 
 | コマンド | 表示された型 | 役割 |
 | --- | --- | --- |
-| `#check @Iff.intro` | | |
-| `#check @Iff.mp` | | |
-| `#check @Iff.mpr` | | |
+| `#check @Iff.intro` | ∀ {a b : Prop}, (a → b) → (b → a) → (a ↔ b) | 双方向の含意から同値の証明を構築 | 
+| `#check @Iff.mp` | ∀ {a b : Prop}, (a ↔ b) → a → b
+ | 同値から順方向の含意を取り出す |
+| `#check @Iff.mpr` | ∀ {a b : Prop}, (a ↔ b) → b → a | 同値から逆方向の含意を取り出す |
 
 ## 演習D（6分） Lean の証明
 
