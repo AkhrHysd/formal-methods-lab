@@ -6,12 +6,18 @@
 
 各文を命題（proposition）または述語（predicate）に分類し、未指定の引数の型と個数を記録する。数値の定義域は自然数とする。
 
+① 5は偶数である：命題
+② xは偶数である：単項述語
+③ xはyより大きい：二項述語
+④ 10は3より大きい：命題
+⑤ xは18以上である：単項述語
+
 | 文 | 分類 | 引数の型 | 引数の個数 |
 | --- | --- | --- | --- |
-| 年齢17歳の人は成人である | | | |
-| 年齢 a 歳の人は成人である | | | |
-| 残高 b で価格 p の商品を購入できる | | | |
-| 残高100で価格50の商品を購入できる | | | |
+| 年齢17歳の人は成人である | 命題 | nat | 0 |
+| 年齢 a 歳の人は成人である | 単項述語 | nat | 1 |
+| 残高 b で価格 p の商品を購入できる | 二項述語 | nat | 2 |
+| 残高100で価格50の商品を購入できる | 命題 | nat | 0 |
 
 ## 演習B（5分） TypeScript の実装とテスト
 
@@ -19,20 +25,26 @@
 2. [テストファイル](../../typescript/exercises/007-predicate/predicate.test.ts)の9ケースに期待値を記入し、テスト本体の例外をアサーションに置き換える。
 3. 成人と購入可否について、判定が切り替わる境界を一つずつ記録する。
 
-- 成人の境界：
-- 購入可否の境界：
+- 成人の境界： 18
+- 購入可否の境界： 100, 100
 
 ## 演習C（3分） Lean の型の観察
 
 [Lean ファイル](../../lean/Exercises/L007Predicate.lean)の `#check` を InfoView で確認し、型と、さらに渡せる引数の個数を記録する。
 
+IsAdult : Nat → Prop
+IsAdult 18 : Prop
+CanAfford : Nat → Prop → Prop
+CanAfford 100 : Nat → Prop
+CanAfford 100 50 : Prop
+
 | コマンド | 表示された型 | 残りの引数の個数 |
 | --- | --- | --- |
-| `#check IsAdult` | | |
-| `#check IsAdult 18` | | |
-| `#check CanAfford` | | |
-| `#check CanAfford 100` | | |
-| `#check CanAfford 100 50` | | |
+| `#check IsAdult` | Nat → Prop | 1 |
+| `#check IsAdult 18` |  Nat | 0 |
+| `#check CanAfford` | Nat → Nat → Prop | 2 |
+| `#check CanAfford 100` | Nat | 1 |
+| `#check CanAfford 100 50` | Nat | 0 |
 
 ## 演習D（5分） Lean の述語の定義と証明
 

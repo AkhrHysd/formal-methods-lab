@@ -1,8 +1,10 @@
 namespace Exercises.L007Predicate
 
-def IsAdult (age : Nat) : Prop := sorry
+def IsAdult (age : Nat) : Prop := by
+ exact age >= 18
 
-def CanAfford (balance price : Nat) : Prop := sorry
+def CanAfford (balance price : Nat) : Prop := by
+    exact balance >= price
 
 #check IsAdult
 #check IsAdult 18
@@ -10,13 +12,16 @@ def CanAfford (balance price : Nat) : Prop := sorry
 #check CanAfford 100
 #check CanAfford 100 50
 
-theorem adultAt18 : IsAdult 18 := by sorry
+theorem adultAt18 : IsAdult 18 := by
+  decide
 
-theorem minorAt17 : ¬ IsAdult 17 := by sorry
+theorem minorAt17 : ¬ IsAdult 17 := by
+ decide
 
-theorem affordExact : CanAfford 100 100 := by sorry
+theorem affordExact : CanAfford 100 100 := by decide
 
 theorem affordPartial (balance price : Nat) (h : CanAfford balance price) :
-    CanAfford balance price := by sorry
+    CanAfford balance price := by
+    exact h
 
 end Exercises.L007Predicate
