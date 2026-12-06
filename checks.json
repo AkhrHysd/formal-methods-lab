@@ -104,6 +104,22 @@
           "Exercises.L006Equivalence.symmetry"
         ]
       }
+    },
+    {
+      "id": "007-predicate",
+      "typescript": {
+        "files": ["exercises/007-predicate/predicate.ts", "exercises/007-predicate/predicate.test.ts"],
+        "tests": ["exercises/007-predicate/predicate.test.ts"]
+      },
+      "lean": {
+        "modules": ["Exercises.L007Predicate"],
+        "declarations": [
+          "Exercises.L007Predicate.adultAt18",
+          "Exercises.L007Predicate.minorAt17",
+          "Exercises.L007Predicate.affordExact",
+          "Exercises.L007Predicate.affordPartial"
+        ]
+      }
     }
   ]
 }
