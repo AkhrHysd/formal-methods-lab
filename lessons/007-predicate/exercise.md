@@ -34,7 +34,7 @@
 
 IsAdult : Nat → Prop
 IsAdult 18 : Prop
-CanAfford : Nat → Prop → Prop
+CanAfford : Nat → Nat → Prop
 CanAfford 100 : Nat → Prop
 CanAfford 100 50 : Prop
 
