@@ -32,25 +32,21 @@
 
 [Lean ファイル](../../lean/Exercises/L007Predicate.lean)の `#check` を InfoView で確認し、型と、さらに渡せる引数の個数を記録する。
 
-IsAdult : Nat → Prop
-IsAdult 18 : Prop
-CanAfford : Nat → Nat → Prop
-CanAfford 100 : Nat → Prop
-CanAfford 100 50 : Prop
-
 | コマンド | 表示された型 | 残りの引数の個数 |
 | --- | --- | --- |
-| `#check IsAdult` | Nat → Prop | 1 |
-| `#check IsAdult 18` |  Nat | 0 |
-| `#check CanAfford` | Nat → Nat → Prop | 2 |
-| `#check CanAfford 100` | Nat | 1 |
-| `#check CanAfford 100 50` | Nat | 0 |
+| `#check IsAdult` | `Nat → Prop` | 1 |
+| `#check IsAdult 18` | `Prop` | 0 |
+| `#check CanAfford` | `Nat → Nat → Prop` | 2 |
+| `#check CanAfford 100` | `Nat → Prop` | 1 |
+| `#check CanAfford 100 50` | `Prop` | 0 |
 
 ## 演習D（5分） Lean の述語の定義と証明
 
 [Lean ファイル](../../lean/Exercises/L007Predicate.lean)で、演習Bと同じ条件を自然数（`Nat`）上の `IsAdult` と `CanAfford` として定義する。`adultAt18`、`minorAt17`、`affordExact`、`affordPartial` の証明を書く。道具は `decide` と `exact` を使い、Mathlib は導入しない。
 
-- 各ゴールで選んだ道具とその理由：
+- 各ゴールで選んだ道具とその理由： 
+unfold: 定義展開
+exact: 証明の構築
 
 ## 実行手順と達成条件
 

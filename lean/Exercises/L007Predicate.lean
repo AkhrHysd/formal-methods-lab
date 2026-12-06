@@ -28,4 +28,13 @@ theorem affordPartial (balance price : Nat) (h : CanAfford balance price) :
     CanAfford balance price := by
     exact h
 
+#check (5 > 0)
+#check true
+#check decide (5 > 0)
+
+theorem exampleProof : 5 > 0 := by
+  decide
+
+#check exampleProof
+
 end Exercises.L007Predicate

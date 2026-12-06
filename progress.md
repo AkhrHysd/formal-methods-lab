@@ -14,7 +14,7 @@
 | 004-disjunction | 2026-12-02 | 論理和（Disjunction） | completed | 全5問合格（補習あり） | Bool・Prop・証明項の区別、関数とタクティクとしてのdecide、導入規則と除去規則、反例の構成 | - | ChatGPTによる理解度評価・コードレビュー、個別機械検証成功。 |
 | 005-implication | 2026-12-02 | 含意（Implication） | completed | 全5問合格（初回正解2問、補習後合格3問） | 仮定の導入と無条件の証明の区別、関数型と関数適用後の型の区別、命題と証明項の区別 | - | ChatGPTによる理解度評価・コードレビュー、個別機械検証成功（TypeScript全19テスト成功、Lean証明監査合格）。 |
 | 006-equivalence | 2026-12-05 | 同値（Logical Equivalence / Biconditional） | completed | 全5問合格（初回正解4問、補習後合格1問） | 真理値を計算する関数と証明項を変換する関数の区別、部分適用、証明項の合成、haveによる補助証明の構築 | - | ChatGPTによる理解度評価・コードレビュー、個別機械検証成功（TypeScript全31テスト成功、Lean証明監査合格）。 |
-| 007-predicate | - | 述語（Predicate） | pending | 未評価 | - | - | - |
+| 007-predicate | 2026-12-06 | 述語（Predicate） | completed | 全5問合格（初回正解3問、補習後合格2問） | 述語・命題・真偽値・証明項の区別、命題と証明項の型の階層、関数とタクティクとしてのdecideの違い、Decidableとunfoldによる定義展開 | - | ChatGPTによる理解度評価、補習、コードレビュー、個別機械検証成功。TypeScript全45テスト成功（第007回は9テスト）、Leanビルド成功・証明監査合格、TLCサンプル2件の期待結果一致。 |
 
 状態は `pending`（未着手）、`in-progress`（学習中）、`completed`（検証完了）。
 完了時には日付（YYYY-MM-DD）、理解度テストの評価、承認者と根拠を記録する。
