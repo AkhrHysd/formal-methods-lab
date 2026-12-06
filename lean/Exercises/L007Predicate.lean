@@ -13,12 +13,16 @@ def CanAfford (balance price : Nat) : Prop := by
 #check CanAfford 100 50
 
 theorem adultAt18 : IsAdult 18 := by
+  unfold IsAdult
   decide
 
 theorem minorAt17 : ¬ IsAdult 17 := by
+ unfold IsAdult
  decide
 
-theorem affordExact : CanAfford 100 100 := by decide
+theorem affordExact : CanAfford 100 100 := by
+  unfold CanAfford
+  decide
 
 theorem affordPartial (balance price : Nat) (h : CanAfford balance price) :
     CanAfford balance price := by
