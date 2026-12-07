@@ -20,7 +20,7 @@ theorem atThree
     (P : Nat → Prop)
     (h : ∀ n : Nat, P n) :
     P 3 := by
-    exact h P 3
+    exact h 3
 
 
 theorem allTransfer
@@ -29,9 +29,7 @@ theorem allTransfer
     (hP : ∀ n : Nat, P n) :
     ∀ n : Nat, Q n := by
   intro n
-  apply hP
-  apply hPQ
-  exact h
+  exact hPQ hP n
 
 
 end Exercises.L008UniversalQuantifier
