@@ -120,6 +120,21 @@
           "Exercises.L007Predicate.affordPartial"
         ]
       }
+    },
+    {
+      "id": "008-universal-quantifier",
+      "typescript": {
+        "files": ["exercises/008-universal-quantifier/universal.ts", "exercises/008-universal-quantifier/universal.test.ts"],
+        "tests": ["exercises/008-universal-quantifier/universal.test.ts"]
+      },
+      "lean": {
+        "modules": ["Exercises.L008UniversalQuantifier"],
+        "declarations": [
+          "Exercises.L008UniversalQuantifier.allKeepLeft",
+          "Exercises.L008UniversalQuantifier.atThree",
+          "Exercises.L008UniversalQuantifier.allTransfer"
+        ]
+      }
     }
   ]
 }
