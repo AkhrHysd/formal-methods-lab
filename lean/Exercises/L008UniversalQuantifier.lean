@@ -29,7 +29,9 @@ theorem allTransfer
     (hP : ∀ n : Nat, P n) :
     ∀ n : Nat, Q n := by
   intro n
-  exact hPQ hP n
+  have hp: P n := hP n
+  have f : P n → Q n := hPQ n
+  exact f hp
 
 
 end Exercises.L008UniversalQuantifier
