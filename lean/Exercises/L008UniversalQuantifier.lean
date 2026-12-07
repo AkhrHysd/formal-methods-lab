@@ -12,19 +12,26 @@ end
 theorem allKeepLeft
     (P Q : Nat → Prop) :
     ∀ n : Nat, P n ∧ Q n → P n := by
-  sorry
+  intro n
+  intro h
+  exact And.left h
 
 theorem atThree
     (P : Nat → Prop)
     (h : ∀ n : Nat, P n) :
     P 3 := by
-  sorry
+    exact h P 3
+
 
 theorem allTransfer
     (P Q : Nat → Prop)
     (hPQ : ∀ n : Nat, P n → Q n)
     (hP : ∀ n : Nat, P n) :
     ∀ n : Nat, Q n := by
-  sorry
+  intro n
+  apply hP
+  apply hPQ
+  exact h
+
 
 end Exercises.L008UniversalQuantifier
