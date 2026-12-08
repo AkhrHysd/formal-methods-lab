@@ -135,6 +135,21 @@
           "Exercises.L008UniversalQuantifier.allTransfer"
         ]
       }
+    },
+    {
+      "id": "009-existential-quantifier",
+      "typescript": {
+        "files": ["exercises/009-existential-quantifier/existential.ts", "exercises/009-existential-quantifier/existential.test.ts"],
+        "tests": ["exercises/009-existential-quantifier/existential.test.ts"]
+      },
+      "lean": {
+        "modules": ["Exercises.L009ExistentialQuantifier"],
+        "declarations": [
+          "Exercises.L009ExistentialQuantifier.existsFromPoint",
+          "Exercises.L009ExistentialQuantifier.existsGreaterThanTen",
+          "Exercises.L009ExistentialQuantifier.existsTransfer"
+        ]
+      }
     }
   ]
 }
