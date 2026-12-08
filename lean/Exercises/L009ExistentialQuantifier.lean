@@ -20,7 +20,7 @@ theorem existsFromPoint
     (P : Nat → Prop)
     (h : P 7) :
     ∃ n : Nat, P n := by
-    exact ∃ n : Nat, h
+    exact Exists.intro 7 h
 
 
 theorem existsGreaterThanTen :
