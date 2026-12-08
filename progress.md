@@ -15,7 +15,7 @@
 | 005-implication | 2026-12-02 | 含意（Implication） | completed | 全5問合格（初回正解2問、補習後合格3問） | 仮定の導入と無条件の証明の区別、関数型と関数適用後の型の区別、命題と証明項の区別 | - | ChatGPTによる理解度評価・コードレビュー、個別機械検証成功（TypeScript全19テスト成功、Lean証明監査合格）。 |
 | 006-equivalence | 2026-12-05 | 同値（Logical Equivalence / Biconditional） | completed | 全5問合格（初回正解4問、補習後合格1問） | 真理値を計算する関数と証明項を変換する関数の区別、部分適用、証明項の合成、haveによる補助証明の構築 | - | ChatGPTによる理解度評価・コードレビュー、個別機械検証成功（TypeScript全31テスト成功、Lean証明監査合格）。 |
 | 007-predicate | 2026-12-06 | 述語（Predicate） | completed | 全5問合格（初回正解3問、補習後合格2問） | 述語・命題・真偽値・証明項の区別、命題と証明項の型の階層、関数とタクティクとしてのdecideの違い、Decidableとunfoldによる定義展開 | - | ChatGPTによる理解度評価、補習、コードレビュー、個別機械検証成功。TypeScript全45テスト成功（第007回は9テスト）、Leanビルド成功・証明監査合格、TLCサンプル2件の期待結果一致。 |
-| 008-universal-quantifier | - | 全称量化子（Universal Quantifier） | pending | 未評価 | - | - | - |
+| 008-universal-quantifier | 2026-12-08 | 全称量化子（Universal Quantifier） | completed | 全5問合格（初回正解2問、補習後合格3問）。D2・D3に関する補習5問も全問合格。 | 全称命題そのものの意味と型、依存関数型における関数適用、全称量化の導入規則と除去規則、introによる局所変数の導入とゴールの変化、反例による全称命題の反証、haveによる中間証明項の構築 | - | ChatGPTによる理解度評価、補習、コードレビュー、個別機械検証成功。TypeScript全51テスト成功（第008回は6テスト）、Leanの3定理の証明完成、ビルド成功・証明監査合格、TLCサンプル2件の期待結果一致。 |
 
 状態は `pending`（未着手）、`in-progress`（学習中）、`completed`（検証完了）。
 完了時には日付（YYYY-MM-DD）、理解度テストの評価、承認者と根拠を記録する。
