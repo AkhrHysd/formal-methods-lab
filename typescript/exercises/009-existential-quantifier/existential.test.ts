@@ -1,4 +1,4 @@
-import { test } from 'vitest';
+import { test, expect } from 'vitest';
 import { anySatisfy, findWitness } from './existential.js';
 
 const isEven = (n: number): boolean => n % 2 === 0;
@@ -13,10 +13,10 @@ const cases = [
 
 test.each(cases)('anySatisfy($values)', ({ values }) => {
   const actual = anySatisfy(values, isEven);
-  // TODO: Add the expected values and assert the result for each case.
+  expect(actual).toBe(true)
 });
 
 test.each(cases)('findWitness($values)', ({ values }) => {
   const actual = findWitness(values, isEven);
-  // TODO: Add the expected values and assert the result for each case.
+  expect(actual)
 });

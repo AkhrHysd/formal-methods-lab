@@ -20,17 +20,20 @@ theorem existsFromPoint
     (P : Nat → Prop)
     (h : P 7) :
     ∃ n : Nat, P n := by
-  sorry
+    exact ∃ n : Nat, h
+
 
 theorem existsGreaterThanTen :
     ∃ n : Nat, n > 10 := by
-  sorry
+  have h: 11 > 10 := by decide
+  exact Exists.intro 11 h
 
 theorem existsTransfer
     (P Q : Nat → Prop)
     (hPQ : ∀ n : Nat, P n → Q n)
     (hP : ∃ n : Nat, P n) :
     ∃ n : Nat, Q n := by
-  sorry
+  obtain (w, hw) := hP
+  exact hPQ hw
 
 end Exercises.L009ExistentialQuantifier

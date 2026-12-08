@@ -3,17 +3,42 @@
 前提として、述語・命題・証明項を区別し、全称命題の証明を値に適用できること。演習Bの入力は非負の安全な整数からなる密な有限配列とし、述語は純粋かつ停止する関数とする。Lean は標準環境で作業する。
 
 ## A. 存在命題を読む（3分）
+∃ n : Nat, n > 100
+集合 N に属するある n について、n > 100 が成立する
+真
+101 以上は全て成立する
+
+∃ n : Nat, n < 0
+集合 N に属するある n について、n < 0 が成立する
+真
+- 1 以下は成立する
+
+∃ n : Nat, n = 0
+集合 N に属するある n について、n = 0 が成立する
+真
+0 であれば真
+
+∃ n : Nat, n > 3 ∧ n < 5
+集合 N に属するある n について、n > 3 かつ n < 5 が成立する
+真
+4 であれば真
 
 意味と真偽を記入する。成立する場合は証人と条件を満たす理由を、成立しない場合は成立しない理由を書く。
 
 | 命題 | 意味 | 真偽 | 証人と根拠、または成立しない理由 |
 | --- | --- | --- | --- |
-| `∃ n : Nat, n > 100` | | | |
-| `∃ n : Nat, n < 0` | | | |
-| `∃ n : Nat, n = 0` | | | |
-| `∃ n : Nat, n > 3 ∧ n < 5` | | | |
+| `∃ n : Nat, n > 100` | 全ての自然数に属するある n ついて n > 100 が成立する | 真 | 100 |
+| `∃ n : Nat, n < 0` | 全ての自然数に属するある n ついて n < 0 が成立する | 偽 | 自然数において 0 より少ない数は存在しない |
+| `∃ n : Nat, n = 0` | 全ての自然数に属するある n ついて n = 0 が成立する | 真 | 0 |
+| `∃ n : Nat, n > 3 ∧ n < 5` | 全ての自然数に属するある n ついて n > 3 かつ n < 5 が成立する | 真 | 4 |
 
 ## B. TypeScript で証人を探す（5分）
+
+[1, 2, 4] / anySatisfy: true / findWitness: 2
+[1, 3, 5] / anySatisfy: false / findWitness: undefined
+[] / anySatisfy: false / findWitness: undefined
+[0, 1, 2] / anySatisfy: true / findWitness: 2
+[8, 6, 4] / anySatisfy: true / findWitness: 8
 
 [実装](../../typescript/exercises/009-existential-quantifier/existential.ts) と [テスト](../../typescript/exercises/009-existential-quantifier/existential.test.ts) を編集する。
 
@@ -24,10 +49,18 @@
 
 回答欄
 
-- 2関数の返り値の違い：
-- 証人が `0` の場合の注意点：
+- 2関数の返り値の違い： anySatisfy は boolean を返し、findWitness は number | undefined を返す
+- 証人が `0` の場合の注意点： 証人が 0 の場合、js で if 判定をすると false になる。証人は 0 でも undefined と同一と扱わないこと。
 
 ## C. Lean の型を観察する（3分）
+
+P : Nat -> Prop
+P w : Prop
+w : Nat
+hw : P w
+∃ n : Nat, P n : Prop
+h : ∃ n : Nat, P n
+Exists.intro w hw :  Exists P
 
 [Lean 演習](../../lean/Exercises/L009ExistentialQuantifier.lean) を開き、`Observation` の各 `#check` を Infoview で確認する。述語・命題・値・証明項を区別し、構成子のような関数項はその役割も記録する。
 
