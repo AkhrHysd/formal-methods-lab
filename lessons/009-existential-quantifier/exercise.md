@@ -27,7 +27,7 @@
 
 | 命題 | 意味 | 真偽 | 証人と根拠、または成立しない理由 |
 | --- | --- | --- | --- |
-| `∃ n : Nat, n > 100` | 全ての自然数に属するある n ついて n > 100 が成立する | 真 | 100 |
+| `∃ n : Nat, n > 100` | 全ての自然数に属するある n ついて n > 100 が成立する | 真 | 101 |
 | `∃ n : Nat, n < 0` | 全ての自然数に属するある n ついて n < 0 が成立する | 偽 | 自然数において 0 より少ない数は存在しない |
 | `∃ n : Nat, n = 0` | 全ての自然数に属するある n ついて n = 0 が成立する | 真 | 0 |
 | `∃ n : Nat, n > 3 ∧ n < 5` | 全ての自然数に属するある n ついて n > 3 かつ n < 5 が成立する | 真 | 4 |
@@ -37,7 +37,7 @@
 [1, 2, 4] / anySatisfy: true / findWitness: 2
 [1, 3, 5] / anySatisfy: false / findWitness: undefined
 [] / anySatisfy: false / findWitness: undefined
-[0, 1, 2] / anySatisfy: true / findWitness: 2
+[0, 1, 2] / anySatisfy: true / findWitness: 0
 [8, 6, 4] / anySatisfy: true / findWitness: 8
 
 [実装](../../typescript/exercises/009-existential-quantifier/existential.ts) と [テスト](../../typescript/exercises/009-existential-quantifier/existential.test.ts) を編集する。
