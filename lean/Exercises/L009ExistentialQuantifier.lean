@@ -33,7 +33,10 @@ theorem existsTransfer
     (hPQ : ∀ n : Nat, P n → Q n)
     (hP : ∃ n : Nat, P n) :
     ∃ n : Nat, Q n := by
-  obtain (w, hw) := hP
-  exact hPQ hw
+  obtain ⟨w, hw⟩ := hP
+  have f:  P w → Q w  := hPQ w
+  have hq: Q w := f hw
+  exact Exists.intro w hq
+
 
 end Exercises.L009ExistentialQuantifier
