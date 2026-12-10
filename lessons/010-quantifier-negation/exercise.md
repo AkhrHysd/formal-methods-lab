@@ -7,10 +7,10 @@
 ∀ n : Nat, P n	全ての自然数が P n を満たす	全ての自然数が P n を満たすわけではない
 ∃ n : Nat, P n　 P n を満たす自然数が存在しない 自然数のいずれも P n を満たさない 
 
-values.every([]) false
-values.some([]) false
-!values.every([]) true
-!values.some([]) true
+values.every(p) true
+values.some(p) false
+!values.every(p) false
+!values.some(p) true
 
 `Admin(u)` を「利用者 `u` が管理者である」とする。各命題を否定し、否定を述語側に移した論理式と、その意味を表す日本語を書く。利用者の配列が空の場合の真偽も、元の命題とその否定の両方について記録する。
 
@@ -35,10 +35,10 @@ values.some([]) false
 | 式 | 表示された型 | 分類 |
 | --- | --- | --- |
 | `P` | Nat → Prop | 述語 |
-| `hNone` | ¬∃ n, P n　|　コンストラクタ |
-| `hEach` |  ∀ (n : Nat), ¬P n　| 　コンストラクタ　|
-| `hEach w` |　w : ¬P w |　命題 |
-| `@Iff.intro` | ∀ {a b : Prop}, (a → b) → (b → a) → (a ↔ b) |　証明項 |
+| `hNone` | ¬∃ n, P n　|　証明項 |
+| `hEach` |  ∀ (n : Nat), ¬P n　| 　証明項|
+| `hEach w` |　P w　-> False |　証明項 |
+| `@Iff.intro` | ∀ {a b : Prop}, (a → b) → (b → a) → (a ↔ b) |コンストラクタ |
 | `Classical.em` | (p : Prop) : p ∨ ¬p　|　論理原理 |
 
 否定を `→ False` の形に展開した関数型も記録する。
