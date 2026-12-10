@@ -150,6 +150,21 @@
           "Exercises.L009ExistentialQuantifier.existsTransfer"
         ]
       }
+    },
+    {
+      "id": "010-quantifier-negation",
+      "typescript": {
+        "files": ["exercises/010-quantifier-negation/quantifier-negation.ts", "exercises/010-quantifier-negation/quantifier-negation.test.ts"],
+        "tests": ["exercises/010-quantifier-negation/quantifier-negation.test.ts"]
+      },
+      "lean": {
+        "modules": ["Exercises.L010QuantifierNegation"],
+        "declarations": [
+          "Exercises.L010QuantifierNegation.notExistsToForallNot",
+          "Exercises.L010QuantifierNegation.forallNotToNotExists",
+          "Exercises.L010QuantifierNegation.notExistsIffForallNot"
+        ]
+      }
     }
   ]
 }
