@@ -16,8 +16,8 @@ values.some(p) false
 
 | 元の命題 | 否定を述語側に移した論理式 | 否定の日本語 | 空配列での元の命題の真偽 | 空配列での否定の真偽 |
 | --- | --- | --- | --- | --- |
-| 全員が管理者である | ∃u, \not Admin(u) | 全員が管理者というわけではない |　false |　true |
-| 管理者が存在する | ∀u, \not Admin(u) | 管理者が一人も存在しない | true | false |
+| 全員が管理者である | ∃u, \not Admin(u) | 全員が管理者というわけではない |true |　false |
+| 管理者が存在する | ∀u, \not Admin(u) | 管理者が一人も存在しない | false | true |
 
 ## B. TypeScript（5分）
 

@@ -1,14 +1,14 @@
 section Practice
 
 variable (S : Nat → Prop)
+variable (f : ∀ k : Nat, ¬ S k)
 variable (b : Nat)
-variable (hs : S b)
+variable (hb : S b)
 
-#check b
-#check S b
-#check hs
-
-#check (Exists.intro (p := S) b)
-#check Exists.intro b hs
+#check (¬ S b)
+#check (S b → False)
+#check f b
+#check (show S b → False from f b)
+#check f b hb
 
 end Practice
