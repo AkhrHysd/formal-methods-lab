@@ -4,12 +4,20 @@
 
 ## A. 量化の否定（3分）
 
+∀ n : Nat, P n	全ての自然数が P n を満たす	全ての自然数が P n を満たすわけではない
+∃ n : Nat, P n　 P n を満たす自然数が存在しない 自然数のいずれも P n を満たさない 
+
+values.every([]) false
+values.some([]) false
+!values.every([]) true
+!values.some([]) true
+
 `Admin(u)` を「利用者 `u` が管理者である」とする。各命題を否定し、否定を述語側に移した論理式と、その意味を表す日本語を書く。利用者の配列が空の場合の真偽も、元の命題とその否定の両方について記録する。
 
 | 元の命題 | 否定を述語側に移した論理式 | 否定の日本語 | 空配列での元の命題の真偽 | 空配列での否定の真偽 |
 | --- | --- | --- | --- | --- |
-| 全員が管理者である | | | | |
-| 管理者が存在する | | | | |
+| 全員が管理者である | ∃u, \not Admin(u) | 全員が管理者というわけではない |　false |　true |
+| 管理者が存在する | ∀u, \not Admin(u) | 管理者が一人も存在しない | true | false |
 
 ## B. TypeScript（5分）
 
@@ -26,19 +34,19 @@
 
 | 式 | 表示された型 | 分類 |
 | --- | --- | --- |
-| `P` | | |
-| `hNone` | | |
-| `hEach` | | |
-| `hEach w` | | |
-| `@Iff.intro` | | |
-| `Classical.em` | | |
+| `P` | Nat → Prop | 述語 |
+| `hNone` | ¬∃ n, P n　|　コンストラクタ |
+| `hEach` |  ∀ (n : Nat), ¬P n　| 　コンストラクタ　|
+| `hEach w` |　w : ¬P w |　命題 |
+| `@Iff.intro` | ∀ {a b : Prop}, (a → b) → (b → a) → (a ↔ b) |　証明項 |
+| `Classical.em` | (p : Prop) : p ∨ ¬p　|　論理原理 |
 
 否定を `→ False` の形に展開した関数型も記録する。
 
 | 式 | 否定を展開した関数型 |
 | --- | --- |
-| `hNone` | |
-| `hEach w` | |
+| `hNone` | (∃ n, P n) → False |
+| `hEach w` |(w : P w) → False |
 
 ## D. Lean の証明（5分）
 

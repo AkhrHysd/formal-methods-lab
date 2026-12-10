@@ -1,24 +1,22 @@
-import { test } from 'vitest';
+import { test, expect } from 'vitest';
 import { noSatisfy, notAllSatisfy } from './quantifier-negation.js';
 
 const isEven = (n: number): boolean => n % 2 === 0;
 
 const cases = [
-  { values: [] },
-  { values: [2, 4, 6] },
-  { values: [1, 3, 5] },
-  { values: [1, 2, 3] },
-  { values: [0] },
+  { values: [], isNoSatisfy: false, isNotAllSatisfy: true },
+  { values: [2, 4, 6], isNoSatisfy: false, isNotAllSatisfy: false },
+  { values: [1, 3, 5], isNoSatisfy: true, isNotAllSatisfy: true },
+  { values: [1, 2, 3], isNoSatisfy: true, isNotAllSatisfy: false },
+  { values: [0], isNoSatisfy: false, isNotAllSatisfy: false },
 ];
 
-test.each(cases)('noSatisfy($values)', ({ values }) => {
+test.each(cases)('noSatisfy($values)', ({ values, isNoSatisfy }) => {
   const actual = noSatisfy(values, isEven);
-  // TODO: この関数の期待値を各ケースに記入して actual と比較する。
-  // TODO: some を使った別表現の結果と actual を比較する。
+  expect(actual).toBe(isNoSatisfy)
 });
 
-test.each(cases)('notAllSatisfy($values)', ({ values }) => {
+test.each(cases)('notAllSatisfy($values)', ({ values,isNotAllSatisfy }) => {
   const actual = notAllSatisfy(values, isEven);
-  // TODO: この関数の期待値を各ケースに記入して actual と比較する。
-  // TODO: every を使った別表現の結果と actual を比較する。
+  expect(actual).toBe(isNotAllSatisfy)
 });

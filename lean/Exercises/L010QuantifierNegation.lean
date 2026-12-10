@@ -18,19 +18,27 @@ theorem notExistsToForallNot
     (P : Nat → Prop)
     (h : ¬ (∃ n : Nat, P n)) :
     ∀ n : Nat, ¬ P n := by
-  sorry
+    intro n
+    intro hp
+    have he : ∃ k : Nat, P k := Exists.intro n hp
+    exact h he
+
 
 theorem forallNotToNotExists
     (P : Nat → Prop)
     (h : ∀ n : Nat, ¬ P n) :
     ¬ (∃ n : Nat, P n) := by
-  sorry
+  intro he
+  obtain ⟨w, hw⟩ := he
+  have f : P w → False := h w
+  exact f hw
 
 theorem notExistsIffForallNot
     (P : Nat → Prop) :
     (¬ (∃ n : Nat, P n)) ↔
       (∀ n : Nat, ¬ P n) := by
-  sorry
+  exact Iff.intro (notExistsToForallNot P) (forallNotToNotExists P)
+
 
 #print axioms notExistsToForallNot
 #print axioms forallNotToNotExists
