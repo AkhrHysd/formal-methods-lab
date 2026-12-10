@@ -3,11 +3,11 @@ export function noSatisfy(
   predicate: (n: number) => boolean,
 ): boolean {
   for ( const c of values) {
-    if(!predicate(c)) {
-      return true
+    if(predicate(c)) {
+      return false
     }
   }
-  return false
+  return true
 }
 
 export function notAllSatisfy(
@@ -15,9 +15,9 @@ export function notAllSatisfy(
   predicate: (n: number) => boolean,
 ): boolean {
   for ( const c of values) {
-    if(predicate(c)) {
-      return false
+    if(!predicate(c)) {
+      return true
     }
   }
-  return true
+  return false
 }
