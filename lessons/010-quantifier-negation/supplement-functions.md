@@ -72,11 +72,11 @@ source scripts/env.sh
 
 | 式 | 使った略記 | 型の予想 | 実機で表示された型 |
 | --- | --- | --- | --- |
-| `Nat → Nat` | | | |
-| `∀ n : Nat, P n` | | | |
-| `∃ n : Nat, P n` | | | |
-| `¬ P 3` | | | |
-| `P 3 ↔ P 4` | | | |
+| `Nat → Nat` | \to | Type  | Type  |
+| `∀ n : Nat, P n` | \all | Prop | Prop |
+| `∃ n : Nat, P n` | \exists | Prop | Prop |
+| `¬ P 3` | \neg | Prop | Prop |
+| `P 3 ↔ P 4` | \iff | Prop | Prop |
 
 ### B. 関数適用と部分適用（3分）
 
@@ -84,10 +84,10 @@ source scripts/env.sh
 
 | 式 | 型の予想 | 実機で表示された型 |
 | --- | --- | --- |
-| `f` | | |
-| `f a` | | |
-| `f a b` | | |
-| `A → B → C` | | |
+| `f` | A → B → C | A → B → C |
+| `f a` | B → C | B → C |
+| `f a b` | C | C |
+| `A → B → C` | Type | Type |
 
 ### C. 同じ命題を二つのモードで証明する（5分）
 
@@ -95,15 +95,15 @@ source scripts/env.sh
 
 | 観察点 | 局所コンテキスト | ゴール |
 | --- | --- | --- |
-| `intro` の前 | | |
-| 1回目の `intro` の後 | | |
-| 2回目の `intro` の後 | | |
-| `exact` の後 | | |
+| `intro` の前 | A B : Prop | ⊢ A → B → B |
+| 1回目の `intro` の後 | a : A | ⊢ B → B |
+| 2回目の `intro` の後 | b : B | ⊢ B |
+| `exact` の後 | なし | No goals |
 
 | 観察点 | `intro` で導入した名前 | `fun` で束縛した名前 |
 | --- | --- | --- |
-| 最初の引数 | | |
-| 次の引数 | | |
+| 最初の引数 |A | a |
+| 次の引数 | B | ba |
 
 ### D. 依存関数型の適用（4分）
 
@@ -111,12 +111,12 @@ source scripts/env.sh
 
 | 式 | 型の予想 | 実機で表示された型 |
 | --- | --- | --- |
-| `P` | | |
-| `P n` | | |
-| `hp` | | |
-| `f` | | |
-| `f n` | | |
-| `f n hp` | | |
+| `P` | Nat \to Prop | Nat \to Prop |
+| `P n` | Prop | Prop |
+| `hp` | P n | P n |
+| `f` | ∀ (n : Nat), P n → Q n | ∀ (n : Nat), P n → Q n |
+| `f n` | P n → Q n | P n → Q n |
+| `f n hp` | Q n | Q n |
 
 ## 7. 達成条件（Acceptance Criteria）
 

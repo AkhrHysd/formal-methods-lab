@@ -70,9 +70,9 @@ values.some(p) false
 
 | 定理 | 公理依存の出力 |
 | --- | --- |
-| D1 | |
-| D2 | |
-| D3 | |
+| D1 | | 'Exercises.L010QuantifierNegation.notExistsToForallNot' does not depend on any axioms
+| D2 | | 'Exercises.L010QuantifierNegation.forallNotToNotExists' does not depend on any axioms
+| D3 | | 'Exercises.L010QuantifierNegation.notExistsIffForallNot' does not depend on any axioms
 
 ## 実行と達成条件
 

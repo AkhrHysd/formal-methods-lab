@@ -43,6 +43,8 @@ theorem keepRightTerm
     (A B : Prop) : A → B → B :=
   fun a => fun ba => ba
 
+#print keepRightTactic
+#print keepRightTerm
 
 section DependentApplication
 
@@ -57,6 +59,13 @@ variable (n : Nat) (hp : P n)
 #check f n
 #check f n hp
 
+theorem practice
+    (R S : Nat → Prop)
+    (f : ∀ k : Nat, R k → S k) :
+    ∀ k : Nat, R k → S k := by
+  intro x
+  intro hx
+  exact f x hx
 
 end DependentApplication
 
