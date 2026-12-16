@@ -41,7 +41,7 @@ theorem keepRightTactic
 -- 演習 C: fun で証明項を書く。
 theorem keepRightTerm
     (A B : Prop) : A → B → B :=
-  fun a => fun ba => ba
+  fun _a => fun ba => ba
 
 #print keepRightTactic
 #print keepRightTerm

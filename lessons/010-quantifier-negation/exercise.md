@@ -67,7 +67,7 @@ values.some(p) false
 | D1 | have he : ∃ k : Nat, P k := Exists.intro n hp | ⊢ False | P : Nat → Prop h : ¬∃ n, P n n : Nat hp : P n | ⊢ False | P : Nat → Prop h : ¬∃ n, P n n : Nat hp : P n he : ∃ k, P k |
 | D1 | exact h he | ⊢ False | P : Nat → Prop h : ¬∃ n, P n n : Nat hp : P n he : ∃ k, P k | No goals |  |
 | D2 | intro he | ⊢ ¬∃ n, P n | P : Nat → Prop h : ∀ (n : Nat), ¬P n| ⊢ False | P : Nat → Prop h : ∀ (n : Nat), ¬P n he : ∃ n, P n |
-| D2 | obtain ⟨w, hw⟩ := he | ⊢ False | P : Nat → Prop h : ∀ (n : Nat), ¬P n w : Nat hw : P w | ⊢ False | P : Nat → Prop h : ∀ (n : Nat), ¬P n w : Nat hw : P w |
+| D2 | obtain ⟨w, hw⟩ := he | ⊢ False | P : Nat → Prop h : ∀ (n : Nat), ¬P n he : ∃ n, P n | ⊢ False | P : Nat → Prop h : ∀ (n : Nat), ¬P n w : Nat hw : P w |
 | D2 | have f : P w → False := h w | ⊢ False | P : Nat → Prop h : ∀ (n : Nat), ¬P n w : Nat hw : P w | ⊢ False | P : Nat → Prop h : ∀ (n : Nat), ¬P n w : Nat hw : P w f : P w → False |
 | D2 | exact f hw |  ⊢ False | P : Nat → Prop h : ∀ (n : Nat), ¬P n w : Nat hw : P w f : P w → False | No goals | |
 | D3 |  exact Iff.intro (notExistsToForallNot P) (forallNotToNotExists P) | ⊢ (¬∃ n, P n) ↔ ∀ (n : Nat), ¬P n | P : Nat → Prop | No goals | |
