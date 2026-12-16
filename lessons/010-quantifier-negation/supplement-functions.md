@@ -96,8 +96,8 @@ source scripts/env.sh
 | 観察点 | 局所コンテキスト | ゴール |
 | --- | --- | --- |
 | `intro` の前 | A B : Prop | ⊢ A → B → B |
-| 1回目の `intro` の後 | a : A | ⊢ B → B |
-| 2回目の `intro` の後 | b : B | ⊢ B |
+| 1回目の `intro` の後 | A B : Prop a : A | ⊢ B → B |
+| 2回目の `intro` の後 | A B : Prop a : A b : B | ⊢ B |
 | `exact` の後 | なし | No goals |
 
 | 観察点 | `intro` で導入した名前 | `fun` で束縛した名前 |

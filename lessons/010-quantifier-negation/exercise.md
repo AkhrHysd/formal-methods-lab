@@ -62,9 +62,15 @@ values.some(p) false
 
 | 定理 | 操作 | 操作前のゴール | 操作前の局所コンテキスト | 操作後のゴール | 操作後の局所コンテキスト |
 | --- | --- | --- | --- | --- | --- |
-| D1 | | | | | |
-| D2 | | | | | |
-| D3 | | | | | |
+| D1 | intro n | ⊢ ∀ (n : Nat), ¬P n | P : Nat → Prop h : ¬∃ n, P n | ⊢ ¬P n | P : Nat → Prop h : ¬∃ n, P n n : Nat |
+| D1 | intro hp | ⊢ ¬P n | P : Nat → Prop h : ¬∃ n, P n n : Nat | ⊢ False | P : Nat → Prop h : ¬∃ n, P n n : Nat hp : P n |
+| D1 | have he : ∃ k : Nat, P k := Exists.intro n hp | ⊢ False | P : Nat → Prop h : ¬∃ n, P n n : Nat hp : P n | ⊢ False | P : Nat → Prop h : ¬∃ n, P n n : Nat hp : P n he : ∃ k, P k |
+| D1 | exact h he | ⊢ False | P : Nat → Prop h : ¬∃ n, P n n : Nat hp : P n he : ∃ k, P k | No goals |  |
+| D2 | intro he | ⊢ ¬∃ n, P n | P : Nat → Prop h : ∀ (n : Nat), ¬P n| ⊢ False | P : Nat → Prop h : ∀ (n : Nat), ¬P n he : ∃ n, P n |
+| D2 | obtain ⟨w, hw⟩ := he | ⊢ False | P : Nat → Prop h : ∀ (n : Nat), ¬P n w : Nat hw : P w | ⊢ False | P : Nat → Prop h : ∀ (n : Nat), ¬P n w : Nat hw : P w |
+| D2 | have f : P w → False := h w | ⊢ False | P : Nat → Prop h : ∀ (n : Nat), ¬P n w : Nat hw : P w | ⊢ False | P : Nat → Prop h : ∀ (n : Nat), ¬P n w : Nat hw : P w f : P w → False |
+| D2 | exact f hw |  ⊢ False | P : Nat → Prop h : ∀ (n : Nat), ¬P n w : Nat hw : P w f : P w → False | No goals | |
+| D3 |  exact Iff.intro (notExistsToForallNot P) (forallNotToNotExists P) | ⊢ (¬∃ n, P n) ↔ ∀ (n : Nat), ¬P n | P : Nat → Prop | No goals | |
 
 証明完成後に各 `#print axioms` の出力を確認し、古典論理の原理に依存していないことを講師レビューで確認する。
 
