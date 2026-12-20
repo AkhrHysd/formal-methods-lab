@@ -37,14 +37,14 @@ node scripts/verify.mjs typescript --lesson 011-sets
 
 | 式 | 型の予想 | 実機で観察した型 |
 | --- | --- | --- |
-| `A` | | |
-| `A n` | | |
-| `member n A` | | |
-| `ha` | | |
-| `subset A B` | | |
-| `h` | | |
-| `h n` | | |
-| `h n ha` | | |
+| `A` | NatSet | NatSet |
+| `A n` | Prop  | Prop |
+| `member n A` | Prop | Prop |
+| `ha` | member n A | member n A |
+| `subset A B` | Prop | Prop |
+| `h` | subset A B | subset A B |
+| `h n` | A n → B n | A n → B n |
+| `h n ha` | B n | B n |
 
 ```sh
 (cd lean && lake env lean Exercises/L011Sets.lean)

@@ -1,4 +1,11 @@
 export function isSubset(a: ReadonlySet<number>, b: ReadonlySet<number>): boolean {
-  // TODO: for...of と has を使う。組み込みの isSubsetOf は使用禁止。
-  throw new Error('TODO: isSubset');
+  for( const i of a) {
+    if(b.size === 0) {
+      return true
+    }
+    if(!b.has(i)){
+      return false
+    }
+  }
+  return true
 }

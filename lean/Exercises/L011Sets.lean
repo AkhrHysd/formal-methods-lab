@@ -8,16 +8,31 @@ def member (n : Nat) (s : NatSet) : Prop :=
 def subset (A B : NatSet) : Prop :=
   ∀ n : Nat, A n → B n
 
-section Observation
-variable (A B : NatSet) (n : Nat)
-variable (ha : member n A) (h : subset A B)
 
--- TODO C: 型を予想してから、ここに観察コマンドを書く。
+section Observation
+
+variable (A B : NatSet)
+variable (n : Nat)
+variable (ha : member n A)
+variable (h : subset A B)
+
+-- ここに #check を追加する
+#check A
+#check A n
+#check member n A
+#check ha
+#check subset A B
+#check h
+#check h n
+#check h n ha
+
 end Observation
 
 theorem subsetRefl (A : NatSet) :
     subset A A := by
-  sorry
+  intro a
+  intro b
+  exact b
 
 theorem memberTransfer
     (A B : NatSet)
@@ -25,13 +40,13 @@ theorem memberTransfer
     (n : Nat)
     (ha : member n A) :
     member n B := by
-  sorry
+
 
 theorem subsetTrans
     (A B C : NatSet)
     (hab : subset A B)
     (hbc : subset B C) :
     subset A C := by
-  sorry
+
 
 end Exercises.L011Sets
