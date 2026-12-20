@@ -165,6 +165,21 @@
           "Exercises.L010QuantifierNegation.notExistsIffForallNot"
         ]
       }
+    },
+    {
+      "id": "011-sets",
+      "typescript": {
+        "files": ["exercises/011-sets/sets.ts", "exercises/011-sets/sets.test.ts"],
+        "tests": ["exercises/011-sets/sets.test.ts"]
+      },
+      "lean": {
+        "modules": ["Exercises.L011Sets"],
+        "declarations": [
+          "Exercises.L011Sets.subsetRefl",
+          "Exercises.L011Sets.memberTransfer",
+          "Exercises.L011Sets.subsetTrans"
+        ]
+      }
     }
   ]
 }
