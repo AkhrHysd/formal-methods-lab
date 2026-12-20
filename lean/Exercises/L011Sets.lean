@@ -40,6 +40,7 @@ theorem memberTransfer
     (n : Nat)
     (ha : member n A) :
     member n B := by
+  exact h n ha
 
 
 theorem subsetTrans
@@ -47,6 +48,10 @@ theorem subsetTrans
     (hab : subset A B)
     (hbc : subset B C) :
     subset A C := by
+    intro n
+    intro ha
+    exact hbc n (hab n ha)
+
 
 
 end Exercises.L011Sets
