@@ -52,6 +52,15 @@ theorem subsetTrans
     intro ha
     exact hbc n (hab n ha)
 
+theorem transfer
+    (P Q R : Nat → Prop)
+    (f : ∀ k : Nat, P k → Q k)
+    (g : ∀ k : Nat, Q k → R k) :
+    ∀ n : Nat, P n → R n := by
+  -- ここを完成させる
+  intro n -- ⊢ P n → R n
+  intro hn -- ⊢ R n
+  exact g n ( f n hn) -- No goals
 
 
 end Exercises.L011Sets

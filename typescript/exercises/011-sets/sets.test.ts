@@ -5,6 +5,7 @@ import { isSubset } from './sets.js';
 const cases = [
   { a: [], b: [], has: true },
   { a: [], b: [1, 2], has: true },
+  { a: [1], b: [], has: false },
   { a: [1, 2], b: [1, 2], has: true },
   { a: [1, 2], b: [1, 2, 3], has: true },
   { a: [1, 4], b: [1, 2, 3], has: false },
