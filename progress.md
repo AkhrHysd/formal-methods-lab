@@ -17,8 +17,9 @@
 | 007-predicate | 2026-12-06 | 述語（Predicate） | completed | 全5問合格（初回正解3問、補習後合格2問） | 述語・命題・真偽値・証明項の区別、命題と証明項の型の階層、関数とタクティクとしてのdecideの違い、Decidableとunfoldによる定義展開 | - | ChatGPTによる理解度評価、補習、コードレビュー、個別機械検証成功。TypeScript全45テスト成功（第007回は9テスト）、Leanビルド成功・証明監査合格、TLCサンプル2件の期待結果一致。 |
 | 008-universal-quantifier | 2026-12-08 | 全称量化子（Universal Quantifier） | completed | 全5問合格（初回正解2問、補習後合格3問）。D2・D3に関する補習5問も全問合格。 | 全称命題そのものの意味と型、依存関数型における関数適用、全称量化の導入規則と除去規則、introによる局所変数の導入とゴールの変化、反例による全称命題の反証、haveによる中間証明項の構築 | - | ChatGPTによる理解度評価、補習、コードレビュー、個別機械検証成功。TypeScript全51テスト成功（第008回は6テスト）、Leanの3定理の証明完成、ビルド成功・証明監査合格、TLCサンプル2件の期待結果一致。 |
 | 009-existential-quantifier | 2026-12-09 | 存在量化子（Existential Quantifier） | completed | 全5問合格（初回合格3問、補習後合格2問）。D1・D3の証明構築に関する補習、コンストラクタの実機型観察5問、存在命題の反証に関する最終補習3問を完了。 | 自然数と整数の定義域の違い、証人と証明項の区別、Exists.introによる証明項の構築、コンストラクタの部分適用と完全適用、束縛変数と局所変数のスコープ、obtainによる存在命題の除去、exactとコンストラクタの役割の違い、全称命題と存在命題の反証条件の違い | - | ChatGPTによる理解度評価、補習、コードレビュー、実機型観察、個別機械検証成功。TypeScript全61テスト成功（第009回は10テスト）、Leanの3定理の証明完成、ビルド成功・証明監査合格、TLCサンプル2件の期待結果一致。 |
-| 010-quantifier-negation | - | 量化子の否定（Negation of Quantifiers） | pending | 未評価 | - | - | - |
-| 011-sets | - | 集合と所属関係（Sets and Membership） | pending | 未評価 | - | - | - |
+| 010-quantifier-negation | 2026-12-11 | 量化子の否定（Negation of Quantifiers） | completed | 全5問合格（初回3問、補習後2問） | 関数抽象・関数適用・intro | - | 講師による理解度評価・コードレビュー合格。2026-12-16に補講完了承認。補講のLean厳格検証と本編の個別検証に成功（TypeScript全71テスト、Lean証明監査、TLC期待結果一致）。学習者本人が完了を承認。 |
+| 011-sets | 2026-12-21 | 集合と所属関係（Sets and Membership） | pending | 全5問合格（初回1問、補習後4問） | - | - | 講師レビュー合格（isSubsetと全6テスト、Leanの3定理と補習のtransfer）。提出時の個別検証成功（TypeScript全67テスト、Lean厳格検証・証明監査、TLC期待結果一致）。演習A・Dの記録未提出。本人の完了承認待ち。 |
+| 012-set-operations | - | 集合演算（Set Operations） | pending | 未評価 | - | - | - |
 
 状態は `pending`（未着手）、`in-progress`（学習中）、`completed`（検証完了）。
 完了時には日付（YYYY-MM-DD）、理解度テストの評価、承認者と根拠を記録する。

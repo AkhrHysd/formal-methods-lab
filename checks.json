@@ -180,6 +180,21 @@
           "Exercises.L011Sets.subsetTrans"
         ]
       }
+    },
+    {
+      "id": "012-set-operations",
+      "typescript": {
+        "files": ["exercises/012-set-operations/set-operations.ts", "exercises/012-set-operations/set-operations.test.ts"],
+        "tests": ["exercises/012-set-operations/set-operations.test.ts"]
+      },
+      "lean": {
+        "modules": ["Exercises.L012SetOperations"],
+        "declarations": [
+          "Exercises.L012SetOperations.intersectionSubsetLeft",
+          "Exercises.L012SetOperations.subsetUnionLeft",
+          "Exercises.L012SetOperations.differenceSubsetLeft"
+        ]
+      }
     }
   ]
 }
