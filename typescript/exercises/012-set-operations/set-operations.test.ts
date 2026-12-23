@@ -22,7 +22,7 @@ for (const [name, operation] of Object.entries({ union, intersection, difference
       if(name === 'intersection'){
         expect(actual).toStrictEqual(new Set(intersection))
       }
-      if(name === 'differnce') {
+      if(name === 'difference') {
         expect(actual).toStrictEqual(new Set(differnce))
       }
     });
