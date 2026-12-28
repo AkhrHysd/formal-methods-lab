@@ -31,8 +31,8 @@ end Observation
 theorem intersectionSubsetLeft (A B : NatSet) :
     subset (intersection A B) A := by
   intro n -- n: Nat ゴールは intersection A B n → A n
-  intro h -- h: intersection A B ゴールは A n
-  exact h.left -- ゴールは∀ {a b : Prop}, a ∧ b → a
+  intro h -- h: intersection A B n ゴールは A n
+  exact h.left -- ゴールはNo goals
 
 theorem subsetUnionLeft (A B : NatSet) :
     subset A (union A B) := by
@@ -44,7 +44,7 @@ theorem differenceSubsetLeft (A B : NatSet) :
     subset (difference A B) A := by
   intro n -- n: Nat ⊢ diffence A B n → A n
   intro h -- h: differnce A B n ⊢ A n
-  exact h.left -- ⊢ ∀ {a b : Prop}, a ∧ b → a
+  exact h.left -- ゴールはNo goals
 
 
 end Exercises.L012SetOperations
