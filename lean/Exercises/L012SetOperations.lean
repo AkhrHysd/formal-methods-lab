@@ -47,4 +47,11 @@ theorem differenceSubsetLeft (A B : NatSet) :
   exact h.left -- ゴールはNo goals
 
 
+theorem intersectionSubsetUnion
+    (A B : NatSet) :
+    subset (intersection A B) (union A B) := by
+  intro n -- Nat / intersection A B n → union A B n
+  intro h -- intersection A B n / union A B n
+  exact Or.inl (And.left h) -- no goals
+
 end Exercises.L012SetOperations
