@@ -25,6 +25,9 @@ for (const [name, operation] of Object.entries({ union, intersection, difference
       if(name === 'difference') {
         expect(actual).toStrictEqual(new Set(differnce))
       }
+      expect(actual !== left || actual !== right).toBe(true)
+      expect(left).toEqual(new Set(a))
+      expect(right).toEqual(new Set(b))
     });
   });
 }
