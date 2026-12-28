@@ -6,36 +6,45 @@ def subset (A B : NatSet) : Prop :=
   ∀ n : Nat, A n → B n
 
 def union (A B : NatSet) : NatSet :=
-  sorry
+  fun n => A n ∨ B n
 
 def intersection (A B : NatSet) : NatSet :=
-  sorry
+  fun n => A n ∧ B n
 
 def difference (A B : NatSet) : NatSet :=
-  sorry
+  fun n => A n ∧ ¬B n
 
 def complement (A : NatSet) : NatSet :=
-  sorry
+  fun n => ¬A n
 
 section Observation
 
 variable (A B : NatSet) (n : Nat)
 
--- 演習C: union、union A、union A B、union A B n の
--- #check をここに追加し、観察した型を exercise.md に記録する。
+#check union
+#check union A
+#check union A B
+#check union A B n
 
 end Observation
 
 theorem intersectionSubsetLeft (A B : NatSet) :
     subset (intersection A B) A := by
-  sorry
+  intro n -- n: Nat ゴールは intersection A B n → A n
+  intro h -- h: intersection A B ゴールは A n
+  exact h.left -- ゴールは∀ {a b : Prop}, a ∧ b → a
 
 theorem subsetUnionLeft (A B : NatSet) :
     subset A (union A B) := by
-  sorry
+  intro n -- n: Nat ゴールは　A n → union A B n
+  intro h -- h: A n ⊢ union A B n
+  exact Or.inl h -- No goals
 
 theorem differenceSubsetLeft (A B : NatSet) :
     subset (difference A B) A := by
-  sorry
+  intro n -- n: Nat ⊢ diffence A B n → A n
+  intro h -- h: differnce A B n ⊢ A n
+  exact h.left -- ⊢ ∀ {a b : Prop}, a ∧ b → a
+
 
 end Exercises.L012SetOperations

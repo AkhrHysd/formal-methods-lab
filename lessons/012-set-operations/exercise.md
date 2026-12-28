@@ -37,10 +37,10 @@ node scripts/verify.mjs typescript --lesson 012-set-operations
 
 | 式 | 観察した型 |
 | --- | --- |
-| `union` | |
-| `union A` | |
-| `union A B` | |
-| `union A B n` | |
+| `union` | NatSet → NatSet → NatSet |
+| `union A` | NatSet → NatSet|
+| `union A B` | NaatSet |
+| `union A B n` | Prop |
 
 ```sh
 (cd lean && lake env lean Exercises/L012SetOperations.lean)
@@ -52,11 +52,7 @@ node scripts/verify.mjs typescript --lesson 012-set-operations
 操作ごとに行を追加する。局所コンテキスト（local context）には名前と型を書き、
 ゴール（goal）が閉じたらその旨を記録する。
 
-| 定理 | 操作 | 前のゴール | 前の局所コンテキスト | 後のゴール | 後の局所コンテキスト |
-| --- | --- | --- | --- | --- | --- |
-| intersectionSubsetLeft | | | | | |
-| subsetUnionLeft | | | | | |
-| differenceSubsetLeft | | | | | |
+lean ないでコメント記載
 
 ## 達成条件と最終確認
 
