@@ -10,13 +10,16 @@ A = {1, 3, 5}、B = {1, 2, 3, 4, 5}、C = {2, 4} とする。
 
 | 式 | 真偽 | 理由・反例 |
 | --- | --- | --- |
-| 3 ∈ A | | |
-| 4 ∈ A | | |
-| A ⊆ B | | |
-| B ⊆ A | | |
-| C ⊆ B | | |
-| ∅ ⊆ A | | |
-| A ⊆ ∅ | | |
+| 3 ∈ A | True | — |
+| 4 ∈ A | False | — |
+| A ⊆ B | True | — |
+| B ⊆ A | False | — |
+| C ⊆ B | True | — |
+| ∅ ⊆ A | True | — |
+| A ⊆ ∅ | False | — |
+
+学習者が共有した当時の真偽回答を転記。講師評価は7問全問正解。
+「—」は今回共有された記録に理由・反例の記載がないことを示す。
 
 ## B 有限集合の包含を判定する（5分）
 
@@ -57,11 +60,18 @@ node scripts/verify.mjs typescript --lesson 011-sets
 Infoview で操作の直前と直後を確認し、操作ごとに行を足す。局所コンテキスト（local context）には名前と型を書く。
 ゴール（goal）が閉じたらその旨を記録する。
 
+以下は提出済みの3証明を Dev Container の Lean で再確認した記録。
+各操作直前の `trace_state` 出力と証明の成功に基づく。局所コンテキストの「同左」は操作前と同じ内容を指す。
+
 | 定理 | 操作 | 前のゴール | 前の局所コンテキスト | 後のゴール | 後の局所コンテキスト |
 | --- | --- | --- | --- | --- | --- |
-| subsetRefl | | | | | |
-| memberTransfer | | | | | |
-| subsetTrans | | | | | |
+| subsetRefl | `intro a` | `subset A A` | `A : NatSet` | `A a → A a` | 同左に `a : Nat` を追加 |
+| subsetRefl | `intro b` | `A a → A a` | `A : NatSet`, `a : Nat` | `A a` | 同左に `b : A a` を追加 |
+| subsetRefl | `exact b` | `A a` | `A : NatSet`, `a : Nat`, `b : A a` | 閉じた | — |
+| memberTransfer | `exact h n ha` | `member n B` | `A B : NatSet`, `h : subset A B`, `n : Nat`, `ha : member n A` | 閉じた | — |
+| subsetTrans | `intro n` | `subset A C` | `A B C : NatSet`, `hab : subset A B`, `hbc : subset B C` | `A n → C n` | 同左に `n : Nat` を追加 |
+| subsetTrans | `intro ha` | `A n → C n` | `A B C : NatSet`, `hab : subset A B`, `hbc : subset B C`, `n : Nat` | `C n` | 同左に `ha : A n` を追加 |
+| subsetTrans | `exact hbc n (hab n ha)` | `C n` | `A B C : NatSet`, `hab : subset A B`, `hbc : subset B C`, `n : Nat`, `ha : A n` | 閉じた | — |
 
 ## 最終確認
 

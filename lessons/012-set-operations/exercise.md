@@ -8,15 +8,13 @@
 U = {1, 2, 3, 4, 5, 6, 7}、A = {1, 3, 5}、B = {3, 4, 5, 6} とする。
 補集合の全体集合は U とする。各結果を集合の記法で書こう。
 
-第012回 演習A
-A ∪ B = 1,3,4,5,6
-A ∩ B = 3,5
-A ∖ B = 1
-B ∖ A = 4,6
-Aᶜ = 2,4,6,7
-A ∩ ∅ = ∅
-A ∪ ∅ = 1,3,5
-
+- A ∪ B = {1, 3, 4, 5, 6}
+- A ∩ B = {3, 5}
+- A ∖ B = {1}
+- B ∖ A = {4, 6}
+- Aᶜ = {2, 4, 6, 7}
+- A ∩ ∅ = ∅
+- A ∪ ∅ = {1, 3, 5}
 
 ## B. 有限集合を操作する（5分）
 
@@ -38,8 +36,8 @@ node scripts/verify.mjs typescript --lesson 012-set-operations
 | 式 | 観察した型 |
 | --- | --- |
 | `union` | NatSet → NatSet → NatSet |
-| `union A` | NatSet → NatSet|
-| `union A B` | NaatSet |
+| `union A` | NatSet → NatSet |
+| `union A B` | NatSet |
 | `union A B n` | Prop |
 
 ```sh
@@ -52,7 +50,7 @@ node scripts/verify.mjs typescript --lesson 012-set-operations
 操作ごとに行を追加する。局所コンテキスト（local context）には名前と型を書き、
 ゴール（goal）が閉じたらその旨を記録する。
 
-lean ないでコメント記載
+[L012SetOperations.lean](../../lean/Exercises/L012SetOperations.lean) の各証明内にコメントで記録済み。
 
 ## 達成条件と最終確認
 
