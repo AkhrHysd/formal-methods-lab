@@ -195,6 +195,17 @@
           "Exercises.L012SetOperations.differenceSubsetLeft"
         ]
       }
+    },
+    {
+      "id": "013-proof-structure",
+      "lean": {
+        "modules": ["Exercises.L013ProofStructure"],
+        "declarations": [
+          "Exercises.L013ProofStructure.derivePair",
+          "Exercises.L013ProofStructure.deriveImplication",
+          "Exercises.L013ProofStructure.deriveImplicationTerm"
+        ]
+      }
     }
   ]
 }
