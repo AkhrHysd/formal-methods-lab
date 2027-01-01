@@ -206,6 +206,17 @@
           "Exercises.L013ProofStructure.deriveImplicationTerm"
         ]
       }
+    },
+    {
+      "id": "014-assumptions-and-conclusions",
+      "lean": {
+        "modules": ["Exercises.L014AssumptionsAndConclusions"],
+        "declarations": [
+          "Exercises.L014AssumptionsAndConclusions.authorize",
+          "Exercises.L014AssumptionsAndConclusions.conditionalAuthorize",
+          "Exercises.L014AssumptionsAndConclusions.independentAssumption"
+        ]
+      }
     }
   ]
 }
