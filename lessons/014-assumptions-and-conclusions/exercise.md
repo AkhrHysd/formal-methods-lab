@@ -14,12 +14,17 @@
 - 各行に「妥当」または「不当」と、その根拠を書く。妥当な場合はどの仮定にどの推論規則を使うかを示す。
 - 不当な場合は、反例欄に各命題の真理値を具体的に書き、左側がすべて真、右側が偽になることを確認する。
 
+**本人回答・補習結果**　チャットでの回答と補習合格内容を、本人が提示したとおりに記録した。
+
 | 問 | 判断 | 妥当性 | 根拠 | 反例（不当な場合） |
 | --- | --- | --- | --- | --- |
-| 1 | `Authenticated, Authenticated → Allowed ⊢ Allowed` | | | |
-| 2 | `Allowed, Authenticated → Allowed ⊢ Authenticated` | | | |
-| 3 | `Authenticated ∧ Admin ⊢ Admin` | | | |
-| 4 | `Authenticated ⊢ Authenticated ∧ Admin` | | | |
+| 1 | `Authenticated, Authenticated → Allowed ⊢ Allowed` | 妥当 | 前件肯定（含意の除去） | — |
+| 2 | `Allowed, Authenticated → Allowed ⊢ Authenticated` | 不当 | 反例 | `Authenticated = False`、`Allowed = True` |
+| 3 | `Authenticated ∧ Admin ⊢ Admin` | 妥当 | 論理積の除去 | — |
+| 4 | `Authenticated ⊢ Authenticated ∧ Admin` | 不当 | 反例 | `Authenticated = True`、`Admin = False` |
+
+**照合結果**　3命題の真理値を全8通り調べた。問1・3で仮定がすべて真かつ結論が偽になる割り当てはなかった。
+問2・4では、本人の反例がいずれもこの条件を満たした。
 
 ## B. Lean で3定理を証明する（8分）
 
@@ -41,26 +46,47 @@
 最後に、結論を示した項から中間証明をさかのぼり、実際に使った仮定の名前と型を定理ごとに記録する。
 定理の引数として最初から与えられた仮定も調べる。
 
+**本人の記録**　[提出した Lean ファイル](../../lean/Exercises/L014AssumptionsAndConclusions.lean) の
+`conditionalAuthorize` と `independentAssumption` の各行にあるコメントを使用した。
+
+**Lean での再観察**　以下の表と補足は、提出コミット `077eea5` の証明をローカルで再実行した結果。
+標準入力で `trace_state` を使って各操作の前後を観察し、`done` で両定理の最後にゴールが残らないことを確認した。
+仮定の追加とゴールの変化は本人のコメントと一致した。各表の Γ はその定理内での局所コンテキストを表す。
+
 ### B2. `conditionalAuthorize`
+
+- Γ₀ = `A B C : Prop`、`policy : A ∧ B → C`
+- Γ₁ = Γ₀ に `ha : A` を追加
+- Γ₂ = Γ₁ に `hb : B` を追加
 
 | 操作 | 直前の Γ | 直前のゴール | 直後の Γ | 直後のゴール |
 | --- | --- | --- | --- | --- |
-| 1回目の `intro` | | | | |
-| 2回目の `intro` | | | | |
+| `intro ha` | Γ₀ | `A → B → C` | Γ₁ | `B → C` |
+| `intro hb` | Γ₁ | `B → C` | Γ₂ | `C` |
+
+`have` の後は Γ₂ に中間証明 `n : A ∧ B` が加わり、ゴールは `C` のまま。続く `exact policy n` で閉じた。
 
 ### B3. `independentAssumption`
 
+- Γ₀ = `P Q : Prop`
+- Γ₁ = Γ₀ に `ha : P` を追加
+- Γ₂ = Γ₁ に `hb : Q` を追加
+
 | 操作 | 直前の Γ | 直前のゴール | 直後の Γ | 直後のゴール |
 | --- | --- | --- | --- | --- |
-| 1回目の `intro` | | | | |
-| 2回目の `intro` | | | | |
+| `intro ha` | Γ₀ | `P → Q → P` | Γ₁ | `Q → P` |
+| `intro hb` | Γ₁ | `Q → P` | Γ₂ | `P` |
+
+Γ₂ で `exact ha` を実行するとゴールが閉じた。
 
 ### 結論に使った仮定
 
+`#print` で証明項を確認し、中間証明が依存する仮定も含めて整理した。
+
 | 定理 | 最終的に使用した仮定（名前と型） |
 | --- | --- |
-| `conditionalAuthorize` | |
-| `independentAssumption` | |
+| `conditionalAuthorize` | `policy : A ∧ B → C` と、引数 `n` の構築に使った `ha : A`、`hb : B` |
+| `independentAssumption` | `ha : P` のみ。`hb : Q` は導入されたが、証明項の本体に現れない。 |
 
 ## 実行コマンドと達成条件
 
